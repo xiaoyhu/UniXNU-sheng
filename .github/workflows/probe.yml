@@ -1,0 +1,20 @@
+name: runner probe
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Probe
+        run: |
+          uname -a
+          nproc
+          free -h
+          df -h
+          lsblk || true
+          curl -sI --max-time 15 https://codeload.github.com/UniXNU/UniXNU/zip/d830d23b0d19c9322d906c21afeca1d6c54aeffe | head -3
